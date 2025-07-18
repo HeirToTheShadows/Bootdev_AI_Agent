@@ -1,4 +1,5 @@
 import os
+import sys
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -22,6 +23,9 @@ print(f"Response tokens: {response.usage_metadata.candidates_token_count}")
 
 def main():
     print("Hello from bootdev-ai-agent!")
+    if len(sys.argv) < 2:
+        print("Error: No prompt provided.")
+        sys.exit(1)
 
 
 if __name__ == "__main__":
