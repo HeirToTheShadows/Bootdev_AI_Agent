@@ -1,5 +1,6 @@
 import os
-from functions.config import MAX_CHARACTERS
+from functions.config import MAX_FILE_CHARACTERS
+
 
 def get_file_content(working_directory, file_path):
     try:
@@ -20,8 +21,8 @@ def get_file_content(working_directory, file_path):
             content = f.read()
 
         # Truncate if necessary
-        if len(content) > MAX_CHARACTERS:
-            return content[:MAX_CHARACTERS] + f'\n[...File "{file_path}" truncated at {MAX_CHARACTERS} characters]'
+        if len(content) > MAX_FILE_CHARACTERS:
+            return content[:MAX_FILE_CHARACTERS] + f'\n[...File "{file_path}" truncated at {MAX_CHARACTERS} characters]'
 
         return content
 
