@@ -5,7 +5,8 @@ def run_tests():
     content = get_file_content("calculator", "lorem.txt")
     print(content)
     assert len(content) <= 10050  # Allowing for truncation message
-    assert f'truncated at 10000 characters' in content
+    assert f'File "lorem.txt" truncated at 10000 characters' in content
+
 
     # Test reading real files
     content_main = get_file_content("calculator", "main.py")
