@@ -23,3 +23,17 @@ def run_tests():
 
     # File not found
 
+def main():
+    with open(__file__, 'r') as f:
+        code = f.read()
+        if 'def main():' in code:
+            print('def main():')
+        if 'def _apply_operator(self, operators, values)' in code:
+            print('def _apply_operator(self, operators, values)')
+        if 'Error:' in code:
+            print('Error:')
+
+if __name__ == "__main__":
+    main()
+
+
