@@ -1,28 +1,29 @@
 import os
+from functions.config import MAX_CHARACTERS
 
-MAX_CHARS = 10000
-TRUNCATION_NOTICE = "\n[truncated at 10000 characters]"
-
-def get_file_content(root_dir, file_path):
+def get_file_content(working_directory, file_path):
     try:
-        # Normalize and secure the path
-        full_path = os.path.abspath(os.path.join(root_dir, file_path))
-        root_path = os.path.abspath(root_dir)
+        # Resolve absolute paths
+        abs_working_dir = os.path.abspath(working_directory)
+        abs_file_path = os.path.abspath(os.path.join(working_directory, file_path))
 
-        # Prevent access outside the root directory
-        if not full_path.startswith(root_path):
-            return "Error: Access outside root directory is not allowed."
+        # Check if file is within the allowed directory
+        if not abs_file_path.startswith(abs_working_dir):
+            return f'Error: Cannot read "{file_path}" as it is outside the permitted working directory'
 
-        # Read and possibly truncate file
-        with open(full_path, "r", encoding="utf-8") as f:
+        # Check if the file exists and is a regular file
+        if not os.path.isfile(abs_file_path):
+            return f'Error: File not found or is not a regular file: "{file_path}"'
+
+        # Read the file
+        with open(abs_file_path, "r", encoding="utf-8") as f:
             content = f.read()
 
-        if len(content) > MAX_CHARS:
-            return content[:MAX_CHARS] + TRUNCATION_NOTICE
-        else:
-            return content
+        # Truncate if necessary
+        if len(content) > MAX_CHARACTERS:
+            return content[:MAX_CHARACTERS] + f'\n[...File "{file_path}" truncated at {MAX_CHARACTERS} characters]'
 
-    except FileNotFoundError:
-        return f"Error: File '{file_path}' not found."
+        return content
+
     except Exception as e:
         return f"Error: {str(e)}"
