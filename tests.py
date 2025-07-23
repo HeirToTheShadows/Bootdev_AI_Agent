@@ -1,24 +1,25 @@
-from functions.get_files_info import get_files_info
+from functions.get_file_content import get_file_content
 
+def run_tests():
+    # Test truncated lorem
+    content = get_file_content("calculator", "lorem.txt")
+    print(content)
+    assert len(content) <= 10050
+    assert 'truncated at' in content
 
-def test():
-    result = get_files_info("calculator", ".")
-    print("Result for current directory:")
-    print(result)
-    print("")
+    # Normal files
+    content_main = get_file_content("calculator", "main.py")
+    print(content_main)
+    assert "def main():" in content_main
 
-    result = get_files_info("calculator", "pkg")
-    print("Result for 'pkg' directory:")
-    print(result)
+    content_calc = get_file_content("calculator", "pkg/calculator.py")
+    print(content_calc)
+    assert "def _apply_operator(self, operators, values)" in content_calc
 
-    result = get_files_info("calculator", "/bin")
-    print("Result for '/bin' directory:")
-    print(result)
+    # File outside directory
+    error_outside = get_file_content("calculator", "/bin/cat")
+    print(error_outside)
+    assert error_outside.startswith("Error:")
 
-    result = get_files_info("calculator", "../")
-    print("Result for '../' directory:")
-    print(result)
+    # File not found
 
-
-if __name__ == "__main__":
-    test()
