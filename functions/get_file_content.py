@@ -1,7 +1,6 @@
 import os
 from functions.config import MAX_FILE_CHARACTERS
 
-
 def get_file_content(working_directory, file_path):
     try:
         # Resolve absolute paths
@@ -24,7 +23,7 @@ def get_file_content(working_directory, file_path):
         if len(content) > MAX_FILE_CHARACTERS:
             return content[:MAX_FILE_CHARACTERS] + f'\n[...File "{file_path}" truncated at {MAX_FILE_CHARACTERS} characters]'
 
-
+        # ✅ Make sure to return content when it's not truncated
         return content
 
     except Exception as e:
