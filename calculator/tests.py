@@ -68,3 +68,25 @@ def test_get_file_content():
     # Non-existent file
     result = get_file_content("calculator", "pkg/does_not_exist.py")
     assert result.startswith("Error: File not found or is not a regular file")
+
+
+# tests.py
+from functions.get_file_content import get_file_content
+
+def test_get_file_content():
+    # Test truncated lorem
+    content = get_file_content("calculator", "lorem.txt")
+    assert len(content) <= 10050  # accounting for truncation message
+    assert '[...File "lorem.txt" truncated at' in content
+
+    # Valid small files
+    assert "def" in get_file_content("calculator", "main.py")
+    assert "def" in get_file_content("calculator", "pkg/calculator.py")
+
+    # File outside directory
+    result = get_file_content("calculator", "/bin/cat")
+    assert result.startswith("Error: Cannot read")
+
+    # Non-existent file
+    result = get_file_content("calculator", "pkg/does_not_exist.py")
+    assert result.startswith("Error: File not found or is not a regular file")
