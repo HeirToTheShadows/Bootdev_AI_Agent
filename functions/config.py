@@ -1,4 +1,3 @@
 # config.py
-MAX_FILE_CHARACTERS = 10000
-
+MAX_CHARS = 10000
 
