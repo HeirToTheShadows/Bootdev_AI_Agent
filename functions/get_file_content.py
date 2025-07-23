@@ -24,6 +24,7 @@ def get_file_content(working_directory, file_path):
         if len(content) > MAX_FILE_CHARACTERS:
             return content[:MAX_FILE_CHARACTERS] + f'\n[...File "{file_path}" truncated at {MAX_FILE_CHARACTERS} characters]'
 
+
         return content
 
     except Exception as e:
