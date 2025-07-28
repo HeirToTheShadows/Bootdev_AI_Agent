@@ -3,7 +3,12 @@ import os
 def write_file(working_directory, file_path, content):
     # Convert to absolute paths
     working_directory = os.path.abspath(working_directory)
-    file_path = os.path.abspath(file_path)
+    if os.path.isabs(file_path):
+    # file_path is already absolute, use it as-is
+        full_file_path = os.path.abspath(file_path) 
+    else:
+    # file_path is relative, join it with working_directory first, then make absolute
+        full_file_path = os.path.abspath(os.path.join(working_directory, file_path))
 
     # Check if file_path is inside the working_directory
     if not file_path.startswith(working_directory):
