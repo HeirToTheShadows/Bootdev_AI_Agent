@@ -37,7 +37,7 @@ def main():
         types.Content(role="user", parts=[types.Part(text=user_prompt)]),
     ]
 
-    generate_content(client, messages, verbose)
+    generate_content(client, messages, user_prompt, verbose) # This is the correct call!
 
 
 def generate_content(client, messages, user_prompt, verbose):
