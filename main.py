@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 
 from prompts import system_prompt
 
-from functions.get_files_info import available_functions
+from functions.get_files_info import schema_get_files_info, available_functions
 
 
 
@@ -55,10 +55,8 @@ def generate_content(client, messages, user_prompt, verbose):
         model="gemini-2.0-flash-001",
         contents=messages,
         config=types.GenerateContentConfig(
-            system_instruction=system_prompt,
-            tools=[available_functions]
-        ),
-    )
+        tools=[available_functions], system_instruction=system_prompt
+        ))
 
     if response.function_calls:
         for function_call_part in response.function_calls:
