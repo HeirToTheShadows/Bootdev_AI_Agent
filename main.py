@@ -38,21 +38,23 @@ def main():
     ]
 
     generate_content(client, messages, user_prompt, verbose) # This is the correct call!
-
-
 def generate_content(client, messages, user_prompt, verbose):
-
     response = client.models.generate_content(
         model="gemini-2.0-flash-001",
         contents=messages,
         config=types.GenerateContentConfig(
-        tools=[available_functions], system_instruction=system_prompt
+            tools=[available_functions], system_instruction=system_prompt
         ))
 
-    if response.function_calls:
-        for function_call_part in response.function_calls:
-            print(f"Calling function: {function_call_part.name}({function_call_part.args})")
-    else:
+    # Check if any parts contain function calls
+    has_function_calls = False
+    for candidate in response.candidates:
+        for part in candidate.content.parts:
+            if hasattr(part, 'function_call') and part.function_call:
+                has_function_calls = True
+                print(f"Calling function: {part.function_call.name}({part.function_call.args})")
+    
+    if not has_function_calls:
         if verbose:
             print(f"User prompt: {user_prompt}")
             print("Prompt tokens:", response.usage_metadata.prompt_token_count)
@@ -60,3 +62,4 @@ def generate_content(client, messages, user_prompt, verbose):
         else:
             print("Response:")
         print(response.text)
+
