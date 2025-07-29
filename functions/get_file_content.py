@@ -1,5 +1,6 @@
+#updated from Ch3 L2
 import os
-from functions.config import MAX_CHARS
+from config import MAX_CHARS
 
 
 def get_file_content(working_directory, file_path):
