@@ -8,10 +8,10 @@ from prompts import system_prompt
 
 from functions.get_files_info import schema_get_files_info, available_functions
 
-
-
 def main():
+    print("DEBUG: Starting main function")
     load_dotenv()
+    print("DEBUG: Loaded environment variables")
 
     verbose = "--verbose" in sys.argv
     args = []
@@ -25,10 +25,18 @@ def main():
         print('Example: python main.py "How do I fix the calculator?"')
         sys.exit(1)
 
+    print("DEBUG: About to get API key")
     api_key = os.environ.get("GEMINI_API_KEY")
+    if not api_key:
+        print("ERROR: GEMINI_API_KEY not found in environment")
+        sys.exit(1)
+    print("DEBUG: Got API key")
+    
     client = genai.Client(api_key=api_key)
+    print("DEBUG: Created client")
 
     user_prompt = " ".join(args)
+    print(f"DEBUG: User prompt: {user_prompt}")
 
     if verbose:
         print(f"User prompt: {user_prompt}\n")
@@ -36,36 +44,23 @@ def main():
     messages = [
         types.Content(role="user", parts=[types.Part(text=user_prompt)]),
     ]
-def generate_content(client, messages, user_prompt, verbose):
-    response = client.models.generate_content(
-        model="gemini-2.0-flash-001",
-        contents=messages,
-        config=types.GenerateContentConfig(
-            tools=[available_functions], system_instruction=system_prompt
-        ))
+    print("DEBUG: Created messages")
 
-    # Debug: Print the entire response structure
-    print("DEBUG: Full response:", response)
-    print("DEBUG: Response candidates:", len(response.candidates))
-    
-    # Check if any parts contain function calls
-    has_function_calls = False
-    for candidate in response.candidates:
-        print(f"DEBUG: Candidate parts: {len(candidate.content.parts)}")
-        for part in candidate.content.parts:
-            print(f"DEBUG: Part type: {type(part)}")
-            print(f"DEBUG: Part content: {part}")
-            if hasattr(part, 'function_call') and part.function_call:
-                has_function_calls = True
-                print(f"Calling function: {part.function_call.name}({part.function_call.args})")
-    
-    if not has_function_calls:
-        if verbose:
-            print(f"User prompt: {user_prompt}")
-            print("Prompt tokens:", response.usage_metadata.prompt_token_count)
-            print("Response tokens:", response.usage_metadata.candidates_token_count)
-        else:
-            print("Response:")
-        print(response.text)
-    
-    
+    generate_content(client, messages, user_prompt, verbose)
+    print("DEBUG: Finished generate_content call")
+
+def generate_content(client, messages, user_prompt, verbose):
+    print("DEBUG: Starting generate_content")
+    try:
+        response = client.models.generate_content(
+            model="gemini-2.0-flash-001",
+            contents=messages,
+            config=types.GenerateContentConfig(
+                tools=[available_functions], system_instruction=system_prompt
+            ))
+        print("DEBUG: Got response from API")
+        # ... rest of your function
+    except Exception as e:
+        print(f"ERROR: {e}")
+        import traceback
+        traceback.print_exc()
