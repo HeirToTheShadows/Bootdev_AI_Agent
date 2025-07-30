@@ -49,9 +49,7 @@ schema_run_python_file= types.FunctionDeclaration(
                 description="The relative path to the Python file that will be executed.",
 
             ),
-        },
-        type=types.Type.ARRAY,
-        properties={
+       
             "args": types.Schema(
                 type=types.Type.STRING,
                 description="Arguments to pass to the Python script.",
