@@ -33,7 +33,11 @@ schema_write_file = types.FunctionDeclaration(
         properties={
             "file_path": types.Schema(
                 type=types.Type.STRING,
-                description="Relative file path to file whoes contents should be writen.",
+                description="The relative path to the file whose contents should be written.",
+            ),
+            "content": types.Schema(
+                type=types.Type.STRING,
+                description="The content to write to the file.",
             ),
         },
     ),
