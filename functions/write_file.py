@@ -27,7 +27,7 @@ def write_file(working_directory, file_path, content):
 #CH3 L3 add schema
 schema_write_file = types.FunctionDeclaration(
     name="write_file",
-    description="Writes files.",
+    description="Writes or overwrites files.",
     parameters=types.Schema(
         type=types.Type.OBJECT,
         properties={
