@@ -1,7 +1,8 @@
-#updated Ch3 L2
 
 import os
 import subprocess
+#added import types in Ch3 L3
+from google.genai import types
 
 
 def run_python_file(working_directory, file_path, args=None):
@@ -36,3 +37,27 @@ def run_python_file(working_directory, file_path, args=None):
         return "\n".join(output) if output else "No output produced."
     except Exception as e:
         return f"Error: executing Python file: {e}"
+#Ch3 L3: add schema  
+schema_run_python_file= types.FunctionDeclaration(
+    name="run_python_file",
+    description= "Runs a Python file with optional arguments and returns the execution output.", 
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="The relative path to the Python file that will be executed.",
+
+            ),
+        },
+        type=types.Type.ARRAY,
+        properties={
+            "args": types.Schema(
+                type=types.Type.STRING,
+                description="Arguments to pass to the Python script.",
+
+            ),
+        },
+    ),
+)
+

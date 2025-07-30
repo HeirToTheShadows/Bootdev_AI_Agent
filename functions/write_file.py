@@ -1,5 +1,7 @@
 #updated Ch3 L2
 import os
+#CH3 L3 import types
+from google.genai import types
 
 
 def write_file(working_directory, file_path, content):
@@ -22,3 +24,17 @@ def write_file(working_directory, file_path, content):
         )
     except Exception as e:
         return f"Error: writing to file: {e}"
+#CH3 L3 add schema
+schema_write_file = types.FunctionDeclaration(
+    name="write_file",
+    description="Writes files.",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="Relative file path to file whoes contents should be writen.",
+            ),
+        },
+    ),
+)
