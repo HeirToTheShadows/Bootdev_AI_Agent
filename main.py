@@ -37,7 +37,9 @@ def main():
         types.Content(role="user", parts=[types.Part(text=user_prompt)]),
     ]
 
-    generate_content(client, messages, verbose)
+    result = generate_content(client, messages, verbose)
+    if result:
+        print(result)
 
 
 def generate_content(client, messages, verbose):
@@ -54,18 +56,23 @@ def generate_content(client, messages, verbose):
 
     if not response.function_calls:
         return response.text
-#updated for CH3 L4 to include function_to_call
-    # Single loop that handles everything
+
+    # Single loop that handles everything, added CH3 L4
     for function_call_part in response.function_calls:
         function_call_result = call_function(function_call_part, verbose)
         
-        # Check if the result has the expected structure
+        # Check if the result has the expected structure, added CH3 L4
         if not function_call_result.parts[0].function_response.response:
             raise Exception("Function call result missing expected response")
         
         # If verbose, print the result
         if verbose:
             print(f"-> {function_call_result.parts[0].function_response.response}")
-    # Add this after the loop
+    
+    # Add this after the loop, added CH3 L4
     print("Function calls completed")
-    return "Function execution completed"  # or some other indication
+    return "Function execution completed"
+
+
+if __name__ == "__main__":
+    main()
