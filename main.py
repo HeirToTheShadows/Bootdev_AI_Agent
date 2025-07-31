@@ -66,3 +66,6 @@ def generate_content(client, messages, verbose):
         # If verbose, print the result
         if verbose:
             print(f"-> {function_call_result.parts[0].function_response.response}")
+    # Add this after the loop
+    print("Function calls completed")
+    return "Function execution completed"  # or some other indication
