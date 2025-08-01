@@ -41,15 +41,45 @@ def main():
     if result:
         print(result)
 
-
 def generate_content(client, messages, verbose):
-    response = client.models.generate_content(
-        model="gemini-2.0-flash-001",
-        contents=messages,
-        config=types.GenerateContentConfig(
-            tools=[available_functions], system_instruction=system_prompt
-        ),
-    )
+    for iteration in range(20):  # Step 2.1: Limit to 20 iterations
+        try:  # Step 2.2: Use try-except
+            response = client.models.generate_content(
+                model="gemini-2.0-flash-001",
+                contents=messages,
+                config=types.GenerateContentConfig(
+                    tools=[available_functions], system_instruction=system_prompt
+                ),
+            )
+            
+            # Step 1.2: Handle candidates
+            for candidate in response.candidates:
+                messages.append(candidate.content)
+            
+            # Step 2.3: Check if we have a final text response
+            if response.text:
+                return response.text
+            
+            # Handle function calls if they exist
+            if response.function_calls:
+                function_responses = []
+                for function_call_part in response.function_calls:
+                    function_call_result = call_function(function_call_part, verbose)
+                    function_responses.append(function_call_result.parts[0])
+                
+                # Step 1.3: Convert function responses to tool message
+                if function_responses:
+                    tool_message = types.Content(
+                        role="tool", 
+                        parts=function_responses
+                    )
+                    messages.append(tool_message)
+            
+        except Exception as e:
+            print(f"Error in iteration {iteration}: {e}")
+            break
+    
+    return "Maximum iterations reached"
     if verbose:
         print("Prompt tokens:", response.usage_metadata.prompt_token_count)
         print("Response tokens:", response.usage_metadata.candidates_token_count)
@@ -72,6 +102,8 @@ def generate_content(client, messages, verbose):
     # Add this after the loop, added CH3 L4
     print("Function calls completed")
     return "Function execution completed"
+#CH4 L1
+
 
 
 if __name__ == "__main__":
