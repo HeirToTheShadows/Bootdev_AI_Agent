@@ -52,6 +52,10 @@ def generate_content(client, messages, verbose):
                 ),
             )
             
+            if verbose:
+                print("Prompt tokens:", response.usage_metadata.prompt_token_count)
+                print("Response tokens:", response.usage_metadata.candidates_token_count)
+            
             # Step 1.2: Handle candidates
             for candidate in response.candidates:
                 messages.append(candidate.content)
@@ -64,6 +68,8 @@ def generate_content(client, messages, verbose):
             if response.function_calls:
                 function_responses = []
                 for function_call_part in response.function_calls:
+                    if verbose:
+                        print(f" - Calling function: {function_call_part.name}")
                     function_call_result = call_function(function_call_part, verbose)
                     function_responses.append(function_call_result.parts[0])
                 
@@ -80,30 +86,6 @@ def generate_content(client, messages, verbose):
             break
     
     return "Maximum iterations reached"
-    if verbose:
-        print("Prompt tokens:", response.usage_metadata.prompt_token_count)
-        print("Response tokens:", response.usage_metadata.candidates_token_count)
-
-    if not response.function_calls:
-        return response.text
-
-    # Single loop that handles everything, added CH3 L4
-    for function_call_part in response.function_calls:
-        function_call_result = call_function(function_call_part, verbose)
-        
-        # Check if the result has the expected structure, added CH3 L4
-        if not function_call_result.parts[0].function_response.response:
-            raise Exception("Function call result missing expected response")
-        
-        # If verbose, print the result
-        if verbose:
-            print(f"-> {function_call_result.parts[0].function_response.response}")
-    
-    # Add this after the loop, added CH3 L4
-    print("Function calls completed")
-    return "Function execution completed"
-#CH4 L1
-
 
 
 if __name__ == "__main__":
