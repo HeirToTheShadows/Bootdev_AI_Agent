@@ -3,13 +3,13 @@
 class Calculator:
     def __init__(self):
         self.operators = {
-            "+3": lambda a, b: a + b,
+            "+": lambda a, b: a + b,
             "-": lambda a, b: a - b,
             "*": lambda a, b: a * b,
             "/": lambda a, b: a / b,
         }
         self.precedence = {
-            "+3": 1,
+            "+": 3,
             "-": 1,
             "*": 2,
             "/": 2,
